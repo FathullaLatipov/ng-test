@@ -12,6 +12,7 @@ import {
 } from "../components/BrandDecor";
 import { GoldCheck } from "../components/BrandIcons";
 import { FadeImage } from "../components/FadeImage";
+import { Gallery } from "../components/Gallery";
 import { ArisSection } from "../components/ArisSection";
 import { SemeySection } from "../components/SemeySection";
 import { useCms } from "../cms/store";
@@ -19,6 +20,12 @@ import { safeHttpUrl } from "../lib/safeUrl";
 import type { DirectionItem } from "../cms/types";
 
 import ecobornHero from "../../assets/ecoborn-5.webp";
+import ecobornFacility from "../../assets/ecoborn-3.webp";
+import ecobornBoilers from "../../assets/ecoborn-2.webp";
+import ecobornStorage from "../../assets/ecoborn-1.webp";
+import ecobornLine from "../../assets/ecoborn-6.webp";
+import ecobornSeeds from "../../assets/ecoborn-4.webp";
+import jibField from "../../assets/jib/field.webp";
 import importPanorama from "../../assets/import.webp";
 import bannerBusiness from "../../assets/banner11.webp";
 import ecobornLogo from "../../assets/ecoborn-logo.svg";
@@ -232,7 +239,17 @@ export function BusinessPage() {
                 ))}
               </div>
             </motion.div>
-            <FadeImage src={dir("production")?.img || ecobornHero} alt="Производство" />
+            <Gallery
+              images={[
+                { src: dir("production")?.img || ecobornHero, alt: "Производство EcoBorn" },
+                { src: ecobornHero, alt: "Территория и автоцистерны" },
+                { src: ecobornFacility, alt: "Заводской комплекс" },
+                { src: ecobornBoilers, alt: "Котельная" },
+                { src: ecobornStorage, alt: "Склад сырья" },
+                { src: ecobornLine, alt: "Линия розлива масла" },
+                { src: ecobornSeeds, alt: "Семена подсолнечника" },
+              ]}
+            />
           </div>
 
           {/* brands */}
@@ -278,7 +295,12 @@ export function BusinessPage() {
                     <p style={{ color: "rgba(255,255,255,0.92)", fontSize: 17.5, lineHeight: 1.7, margin: 0, fontStyle: "italic" }}>«{jib.mission}»</p>
                   </div>
                 </motion.div>
-                <FadeImage src={jib.aboutImage} alt="Продукция завода" position="center 62%" />
+                <Gallery
+                  images={[
+                    { src: jib.aboutImage, alt: "Продукция завода", position: "center 62%" },
+                    { src: jibField, alt: "Подсолнечные поля" },
+                  ]}
+                />
               </div>
 
               {/* products */}

@@ -4,6 +4,7 @@ import { BusinessDirections } from "../components/BusinessDirections";
 import { BrandsPortfolio } from "../components/BrandsPortfolio";
 import { WhyChooseUs } from "../components/WhyChooseUs";
 import { KeyStats } from "../components/KeyStats";
+import { HomeSections, HomeTimeline, HomeCareersContact } from "../components/HomeExtras";
 import { SectionDivider, RouteTransition } from "../components/BrandDecor";
 import { PageLayout } from "../components/PageLayout";
 
@@ -18,10 +19,13 @@ export function HomePage() {
       <KeyStats />
       <SectionDivider mark="diamond" />
       <AboutGroup />
+      <HomeSections />
       <RouteTransition label="НАПРАВЛЕНИЯ БИЗНЕСА" />
       <BusinessDirections limit={6} showAllLink />
       <BrandsPortfolio />
       <WhyChooseUs />
+      <HomeTimeline />
+      <HomeCareersContact />
       <SectionDivider mark="hex" />
     </PageLayout>
   );

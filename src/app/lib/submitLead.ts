@@ -11,18 +11,23 @@ export function fileToBase64(file: File): Promise<string> {
 }
 
 export async function submitLead(payload: Record<string, string>): Promise<LeadResult> {
-  const res = await fetch("/api/lead", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+  let res: Response;
+  try {
+    res = await fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    return { ok: false, message: "Нет соединения с сервером. Проверьте интернет и попробуйте ещё раз." };
+  }
   const json = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
   if (!res.ok || !json.ok) {
     return {
       ok: false,
       message:
         json.message ||
-        "Заявка не отправлена. Канал доставки ещё не подключён — Nobel Group должен указать получателя.",
+        "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз или позвоните нам.",
     };
   }
   return { ok: true };

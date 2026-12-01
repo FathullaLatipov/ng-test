@@ -350,7 +350,7 @@ export const DEFAULT_CMS: CmsData = {
   contact: {
     eyebrow: "КОНТАКТЫ",
     title: "СВЯЗАТЬСЯ",
-    titleAccent: "С NOBEL GROUP.",
+    titleAccent: "С «NOBEL GROUP».",
     address: "г. Ташкент, Кичик Халка Йули 4",
     phone: "+998 71 209 33 35",
     email: "",

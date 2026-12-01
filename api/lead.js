@@ -118,6 +118,11 @@ export default async function handler(req, res) {
     res.end();
     return;
   }
+  if (req.method === "GET") {
+    // setup self-check (no secrets): open /api/lead in a browser after configuring the environment
+    send(res, 200, { ok: true, telegram: telegramConfigured(), webhook: Boolean(process.env.TELEGRAM_WEBHOOK_SECRET) });
+    return;
+  }
   if (req.method !== "POST") {
     send(res, 405, { ok: false, message: "Method not allowed" });
     return;
@@ -213,10 +218,11 @@ export default async function handler(req, res) {
     }
 
     if (process.env.VERCEL) {
+      console.error("lead not delivered: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID are not set on the server");
       send(res, 503, {
         ok: false,
         reason: "not_configured",
-        message: "Заявка не доставлена: на сервере не настроен получатель (TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID).",
+        message: "Сейчас не удаётся отправить заявку. Пожалуйста, позвоните нам или напишите в Telegram — мы обязательно ответим.",
       });
       return;
     }

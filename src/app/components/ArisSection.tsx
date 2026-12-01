@@ -3,6 +3,7 @@ import { motion, useInView } from "motion/react";
 import { IbmGrid, HoneycombPattern, LogisticsMesh } from "./BrandDecor";
 import { GoldCheck } from "./BrandIcons";
 import { FadeImage } from "./FadeImage";
+import { Gallery } from "./Gallery";
 
 import arisHero from "../../assets/aris/aris-1.webp";
 import arisAbout from "../../assets/aris/aris-2.webp";
@@ -82,7 +83,13 @@ export function ArisSection() {
                 При плановой загрузке комплекс сможет производить около 60 тыс. тонн подсолнечного и 5 тыс. тонн хлопкового масла в год, а также до 76 тыс. тонн жмыха и хлопковой кунжары и около 10 тыс. тонн хлопковой шелухи.
               </p>
             </Reveal>
-            <FadeImage src={arisAbout} alt="Комплекс Aris" />
+            <Gallery
+              images={[
+                { src: arisAbout, alt: "Комплекс Aris" },
+                { src: arisHero, alt: "Комплекс Aris, вид сверху" },
+                { src: arisWarehouse, alt: "Хранение и отгрузка" },
+              ]}
+            />
           </div>
 
           {/* capacity + output — one block */}

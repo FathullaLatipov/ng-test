@@ -1,4 +1,4 @@
-import { useState, useEffect, type CSSProperties } from "react";
+import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Link, NavLink, useLocation } from "react-router";
 import nobelLogo from "../../assets/nobel-logo.png";
@@ -41,6 +41,18 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bizOpen, setBizOpen] = useState(false);
   const { pathname, hash } = useLocation();
+  const closeTimer = useRef<number | undefined>(undefined);
+  const openBiz = () => {
+    window.clearTimeout(closeTimer.current);
+    setBizOpen(true);
+  };
+  const closeBizSoon = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setBizOpen(false), 140);
+  };
+  /** Touch screens have no hover. Browsers fire compat mouseenter BEFORE click, so remember whether the
+   *  panel was already open when the finger went down: first tap opens it, a second tap navigates. */
+  const touch = useRef<{ type: string; wasOpen: boolean }>({ type: "mouse", wasOpen: false });
 
   useEffect(() => {
     const fn = () => {
@@ -75,6 +87,21 @@ export function Header() {
     setMenuOpen(false);
     setBizOpen(false);
   }, [pathname, hash]);
+
+  // Esc closes; a tap/click outside closes (touch)
+  useEffect(() => {
+    if (!bizOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setBizOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as Element)?.closest?.("[data-biz-menu]")) setBizOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [bizOpen]);
 
   return (
     <header
@@ -122,11 +149,29 @@ export function Header() {
               return (
                 <div
                   key={item.label}
+                  data-biz-menu
                   style={{ position: "relative", display: "inline-flex", alignItems: "center" }}
-                  onMouseEnter={() => setBizOpen(true)}
-                  onMouseLeave={() => setBizOpen(false)}
+                  onMouseEnter={openBiz}
+                  onMouseMove={() => { if (!bizOpen) openBiz(); }}
+                  onMouseLeave={closeBizSoon}
+                  onFocus={openBiz}
+                  onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) closeBizSoon(); }}
                 >
-                  <NavLink to={item.to} style={navStyle(active)} onMouseEnter={(e) => { e.currentTarget.style.color = "#C9A24B"; }} onMouseLeave={(e) => { e.currentTarget.style.color = active ? "#C9A24B" : "#FFFFFF"; }}>
+                  <NavLink
+                    to={item.to}
+                    aria-haspopup="menu"
+                    aria-expanded={bizOpen}
+                    onPointerDown={(e) => { touch.current = { type: e.pointerType, wasOpen: bizOpen }; }}
+                    onClick={(e) => {
+                      if (touch.current.type !== "mouse" && !touch.current.wasOpen) {
+                        e.preventDefault();
+                        openBiz();
+                      }
+                    }}
+                    style={navStyle(active)}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = "#C9A24B"; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = active ? "#C9A24B" : "#FFFFFF"; }}
+                  >
                     {item.label}
                     <span style={{ marginLeft: 5, fontSize: 11, opacity: 0.8 }}>▾</span>
                   </NavLink>
@@ -155,6 +200,12 @@ export function Header() {
                             padding: "10px 0",
                           }}
                         >
+                          <Link
+                            to={item.to}
+                            style={{ display: "block", padding: "11px 20px", color: "#E8C97A", textDecoration: "none", fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", borderBottom: "1px solid rgba(255,255,255,0.08)", marginBottom: 4 }}
+                          >
+                            ВСЕ НАПРАВЛЕНИЯ →
+                          </Link>
                           {item.children.map((child) => (
                             <Link
                               key={child.to}
